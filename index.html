@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#160c2e">
+<title>3 años contigo 🌻</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--n:#160c2e;--p:#2d1b55;--v:#a78bfa;--l:#ddd0ff;--g:#f7b928;--g2:#ffd95e;--c:#fff4dc}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(#160c2e,#2d1b55 35%,#3a2269 65%,#5b3412);color:var(--c);font-family:Fraunces,Georgia,serif;overflow-x:hidden;line-height:1.6}
+body.lock{overflow:hidden;height:100svh}
+section{position:relative;padding:12vh 1.4rem;text-align:center;max-width:44rem;margin:0 auto}
+h2{font-weight:600;font-size:clamp(1.6rem,6vw,2.4rem);margin-bottom:1.2rem;line-height:1.2}
+.hand{font-family:Caveat,"Segoe Script",cursive}
+button{font:inherit;cursor:pointer;border:0;border-radius:99px;padding:.8rem 1.8rem;background:var(--g);color:#3b1f08;font-weight:600;box-shadow:0 6px 24px #f7b92855;transition:transform .2s}
+button:hover{transform:scale(1.05)}
+button:focus-visible{outline:3px solid var(--l);outline-offset:3px}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+#stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 3s infinite alternate}
+@keyframes tw{from{opacity:.1}to{opacity:.9}}
+section,#field{z-index:1}
+/* portada */
+#cover{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 40%,#3a2269,#160c2e 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;text-align:center;padding:1.5rem;transition:opacity 1.2s,visibility 1.2s}
+#cover.off{opacity:0;visibility:hidden}
+#cover svg{width:min(52vw,230px);animation:spin 40s linear infinite;filter:drop-shadow(0 0 30px #f7b92877)}
+@keyframes spin{to{transform:rotate(360deg)}}
+#cover p{font-size:1.6rem}
+/* inicio */
+#hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;padding-top:14vh;max-width:none}
+#hero small{font-size:1.5rem;color:var(--l)}
+#hero h1{font-size:clamp(4.5rem,24vw,10rem);font-weight:600;line-height:1;color:var(--g2);text-shadow:0 0 40px #f7b92866}
+#hero p{font-size:clamp(1.1rem,4.5vw,1.5rem);font-style:italic;max-width:24rem;margin:1rem auto 0}
+#field{position:absolute;left:0;right:0;bottom:0;height:46vh;overflow:hidden}
+.fl{position:absolute;bottom:-10px;display:flex;flex-direction:column;align-items:center;transform-origin:bottom center;animation:sway 4s ease-in-out infinite alternate;cursor:pointer}
+.fl i{width:7px;background:linear-gradient(#4f8a3a,#2c5a22);border-radius:4px}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+/* contador */
+.big{font-size:clamp(3.6rem,18vw,6.5rem);color:var(--g2);font-weight:600;line-height:1}
+#hms{font-size:1.5rem;color:var(--l);margin-top:.4rem;font-variant-numeric:tabular-nums}
+/* carta */
+#carta{background:#1d1140cc;border:1px solid #a78bfa55;border-radius:22px;padding:2rem 1.5rem;max-width:34rem;margin:0 1rem}
+#txt{font-size:clamp(1.35rem,5.2vw,1.7rem);line-height:1.5;text-align:left;white-space:pre-wrap;min-height:22rem;display:block}
+@media(min-width:700px){#carta{margin:0 auto}}
+/* razones */
+#razones{display:flex;flex-direction:column;gap:1.6rem}
+.r{font-size:1.15rem;max-width:26rem;opacity:0;transform:translateY(14px);transition:all .8s}
+.r:nth-child(odd){align-self:flex-start;text-align:left}
+.r:nth-child(even){align-self:flex-end;text-align:right}
+.r.in{opacity:1;transform:none}
+.r b{display:block;font-size:1.7rem}
+/* gato */
+#gato svg{width:min(70vw,260px);cursor:pointer;overflow:visible}
+#tail{transform-origin:150px 168px;animation:tail 2.2s ease-in-out infinite alternate}
+@keyframes tail{from{transform:rotate(-12deg)}to{transform:rotate(18deg)}}
+#eyes{animation:blink 5s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+#bubble{min-height:2rem;color:var(--g2);font-size:1.7rem}
+/* bts */
+#bts h2{color:var(--l)}
+#bts .hg{font-size:clamp(3rem,15vw,5rem);color:var(--v);text-shadow:0 0 30px #a78bfa;line-height:1.1}
+#hearts{display:flex;justify-content:center;gap:.4rem;font-size:1.8rem;margin:1.4rem 0}
+#hearts span{animation:pu 1.6s ease-in-out infinite}
+@keyframes pu{50%{transform:scale(1.4)}}
+/* final */
+#final p{margin-bottom:1.6rem;font-size:1.2rem}
+#btns{display:flex;gap:1rem;justify-content:center;align-items:center;min-height:5rem;position:relative}
+#no{background:#ffffff22;color:var(--c);box-shadow:none}
+#resp{font-size:2.2rem;color:var(--g2);margin-top:1.5rem;min-height:5rem}
+/* musica */
+#mus{position:fixed;top:12px;right:12px;z-index:60;padding:.5rem .9rem;background:#ffffff1f;color:var(--c);box-shadow:none;backdrop-filter:blur(6px);display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body class="lock">
+<div id="stars"></div>
+<button id="mus" aria-label="Música">♪ música</button>
+
+<div id="cover">
+  <div id="coverSf"></div>
+  <p class="hand" id="coverTxt"></p>
+  <button id="open">Abrir mi regalo 💜</button>
+</div>
+
+<section id="hero">
+  <small class="hand" id="heroTo"></small>
+  <h1>3 años</h1>
+  <p>de ti, de mí y de todo lo que nos queda por vivir</p>
+  <div id="field"></div>
+</section>
+
+<section>
+  <h2>Llevamos juntos</h2>
+  <div class="big" id="dias">0</div>
+  <p>días eligiéndonos</p>
+  <div id="hms"></div>
+</section>
+
+<section>
+  <div id="carta">
+    <span id="txt" class="hand"></span>
+  </div>
+</section>
+
+<section>
+  <h2>Por qué te quiero tanto</h2>
+  <div id="razones"></div>
+</section>
+
+<section id="gato">
+  <h2>Un gatito para ti</h2>
+  <svg viewBox="0 0 300 260" id="cat" role="img" aria-label="Gato negro sentado">
+    <path id="tail" d="M150 190 C240 200 270 150 245 105" fill="none" stroke="#3a2f6e" stroke-width="16" stroke-linecap="round"/>
+    <ellipse cx="150" cy="185" rx="62" ry="58" fill="#2a2150" stroke="#a78bfa" stroke-width="2"/>
+    <path d="M92 90 L100 40 L135 70 Z M208 90 L200 40 L165 70 Z" fill="#2a2150" stroke="#a78bfa" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M102 62 L106 50 L120 64 Z M198 62 L194 50 L180 64 Z" fill="#f7a8c8"/>
+    <circle cx="150" cy="110" r="58" fill="#2a2150" stroke="#a78bfa" stroke-width="2"/>
+    <g id="eyes"><ellipse cx="128" cy="105" rx="10" ry="12" fill="#ffd95e"/><ellipse cx="172" cy="105" rx="10" ry="12" fill="#ffd95e"/><ellipse cx="128" cy="105" rx="3.5" ry="10" fill="#160c2e"/><ellipse cx="172" cy="105" rx="3.5" ry="10" fill="#160c2e"/></g>
+    <path d="M144 126 L156 126 L150 134 Z" fill="#f7a8c8"/>
+    <path d="M150 134 Q142 144 134 138 M150 134 Q158 144 166 138" fill="none" stroke="#ddd0ff" stroke-width="2" stroke-linecap="round"/>
+    <path d="M110 128 L70 120 M110 136 L70 142 M190 128 L230 120 M190 136 L230 142" stroke="#ddd0ff" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="128" cy="236" rx="18" ry="10" fill="#3a2f6e"/><ellipse cx="172" cy="236" rx="18" ry="10" fill="#3a2f6e"/>
+  </svg>
+  <div id="bubble" class="hand">tócame 🐾</div>
+  <p>Si yo fuera gato, sería el que se queda dormido en tu regazo.</p>
+</section>
+
+<section id="bts">
+  <h2>Y si hablamos de morado…</h2>
+  <div class="hg">보라해</div>
+  <div id="hearts"></div>
+  <p>Borahae: “te quiero hasta el morado”.<br>Lo inventó V y desde entonces el morado quiere decir amor que dura. Es justo lo que siento por ti.</p>
+  <p style="margin-top:1rem;color:var(--l)"><i>Algún día quiero ir contigo a un concierto y gritar todas las letras a tu lado.</i></p>
+</section>
+
+<section id="final">
+  <h2>Una última pregunta…</h2>
+  <p>¿Te quedas otro año conmigo? (y todos los que vengan)</p>
+  <div id="btns">
+    <button id="yes">¡Sí, siempre! 💜</button>
+    <button id="no">No</button>
+  </div>
+  <div id="resp" class="hand"></div>
+</section>
+
+<script>
+/* ====== EDITA AQUÍ ====== */
+const CFG={
+  nombre:"mi amor",            // cómo le dices (o su nombre)
+  desde:"2023-11-29",          // fecha de inicio de la relación (AAAA-MM-DD)
+  cancion:"musica.mp3",        // nombre del audio que subas al repo
+  firma:"Jose"
+};
+const CARTA=`Mi amor:
+
+Hoy cumplimos 3 años y todavía me parece increíble que la distancia no haya podido con nosotros.
+
+Hay días difíciles en los que daría lo que fuera por abrazarte. Pero me acuerdo de que estás ahí, pensando en mí igual que yo en ti, y todo vuelve a tener sentido.
+
+Eres mi girasol: siempre buscando la luz, y de paso me enseñaste a mirarla.
+
+Gracias por tu paciencia, tus risas, cada mensaje y cada llamada. Hice esta página con mis propias manos porque es lo que sé hacer para meterte aquí un poquito de todo lo que siento.
+
+Te prometo que un día esta pantalla va a sobrar.
+
+Te amo muchísimo.
+— ${CFG.firma} 💜`;
+const RAZONES=[
+ ["😸","Tu forma de hablar de tus gatos, como si fueran personas."],
+ ["💜","Cómo se te ilumina la cara cuando hablas de BTS."],
+ ["🌻","Que me haces ver luz hasta en los días grises."],
+ ["📞","Que una llamada tuya vale más que cualquier cosa."],
+ ["⏳","Porque contigo hasta esperar vale la pena."],
+ ["🏡","Porque eres mi casa, aunque estemos lejos."]
+];
+/* ========================= */
+
+const $=s=>document.querySelector(s);
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+/* girasol SVG */
+function sf(){
+  let p="";
+  for(let i=0;i<18;i++)p+=`<ellipse rx="9" ry="25" cy="-34" fill="#f2a60f" transform="rotate(${i*20})"/>`;
+  for(let i=0;i<18;i++)p+=`<ellipse rx="8" ry="22" cy="-31" fill="#ffd95e" transform="rotate(${i*20+10})"/>`;
+  let s="";
+  for(let k=1;k<46;k++){const r=Math.sqrt(k)*3.7,a=k*2.39996;s+=`<circle cx="${(r*Math.cos(a)).toFixed(1)}" cy="${(r*Math.sin(a)).toFixed(1)}" r="1.5" fill="#8a5521"/>`}
+  return `<svg viewBox="-64 -64 128 128">${p}<circle r="26" fill="#4a2a0c"/>${s}</svg>`;
+}
+$("#coverSf").innerHTML=sf();
+$("#coverTxt").textContent="Para ti, "+CFG.nombre;
+$("#heroTo").textContent="Feliz aniversario, "+CFG.nombre;
+
+/* estrellas */
+for(let i=0;i<45;i++){const e=document.createElement("i");e.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s`;$("#stars").appendChild(e)}
+
+/* campo de girasoles */
+[[3,80,110],[16,64,150],[29,92,90],[43,70,170],[57,88,100],[70,66,140],[83,94,115],[93,60,155]].forEach(([x,s,h],i)=>{
+  const d=document.createElement("div");d.className="fl";
+  d.style.cssText=`left:${x}%;margin-left:-${s/2}px;animation-delay:-${i*.7}s`;
+  d.innerHTML=`<div style="width:${s}px">${sf()}</div><i style="height:${h}px"></i>`;
+  d.onclick=e=>burst(e.clientX,e.clientY,["🌻","💛","✨"]);
+  $("#field").appendChild(d);
+});
+
+/* partículas */
+function burst(x,y,ch,n=10){
+  for(let i=0;i<n;i++){
+    const e=document.createElement("div");e.textContent=ch[i%ch.length];
+    e.style.cssText=`position:fixed;left:${x}px;top:${y}px;z-index:70;pointer-events:none;font-size:${18+Math.random()*16}px`;
+    document.body.appendChild(e);
+    const a=Math.random()*6.28,d=60+Math.random()*110;
+    e.animate([{transform:"translate(-50%,-50%) scale(.4)",opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+40}px) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:1100,easing:"ease-out"}).onfinish=()=>e.remove();
+  }
+}
+function fall(){
+  if(reduce||document.hidden)return;
+  const e=document.createElement("div"),c=["🌻","💜","🐾","✨","💛"];
+  e.textContent=c[Math.floor(Math.random()*c.length)];
+  e.style.cssText=`position:fixed;top:-30px;left:${Math.random()*100}vw;z-index:2;pointer-events:none;opacity:.7;font-size:${14+Math.random()*14}px`;
+  document.body.appendChild(e);
+  e.animate([{transform:"translateY(0) rotate(0)"},{transform:`translateY(110vh) translateX(${Math.random()*80-40}px) rotate(${Math.random()*360}deg)`}],{duration:9000+Math.random()*6000,easing:"linear"}).onfinish=()=>e.remove();
+}
+
+/* musica */
+const au=new Audio(CFG.cancion);au.loop=true;au.volume=.7;
+const mb=$("#mus");
+au.addEventListener("canplay",()=>{mb.style.display="block"});
+mb.onclick=()=>{if(au.paused){au.play();mb.textContent="♪ música"}else{au.pause();mb.textContent="♪ pausada"}};
+
+/* abrir */
+$("#open").onclick=()=>{
+  $("#cover").classList.add("off");document.body.classList.remove("lock");
+  au.play().catch(()=>{});
+  setInterval(fall,1000);
+};
+
+/* contador */
+const d0=new Date(CFG.desde+"T00:00:00"),z=n=>String(n).padStart(2,"0");
+function tick(){
+  const ms=Math.max(0,Date.now()-d0);
+  $("#dias").textContent=Math.floor(ms/864e5).toLocaleString("es");
+  $("#hms").textContent=`${z(Math.floor(ms/36e5)%24)} h · ${z(Math.floor(ms/6e4)%60)} min · ${z(Math.floor(ms/1e3)%60)} s`;
+}
+tick();setInterval(tick,1000);
+
+/* carta */
+let typed=false,ti;
+const txt=$("#txt");
+function typeLetter(){
+  if(typed)return;typed=true;let i=0;
+  ti=setInterval(()=>{txt.textContent=CARTA.slice(0,++i);if(i>=CARTA.length)clearInterval(ti)},reduce?1:35);
+}
+$("#carta").onclick=()=>{clearInterval(ti);txt.textContent=CARTA;typed=true};
+
+/* razones */
+RAZONES.forEach(([e,t])=>{const d=document.createElement("div");d.className="r hand";d.innerHTML=`<b>${e}</b>${t}`;d.style.fontSize="1.6rem";$("#razones").appendChild(d)});
+
+/* corazones BTS */
+for(let i=0;i<7;i++){const s=document.createElement("span");s.textContent="💜";s.style.animationDelay=i*.2+"s";$("#hearts").appendChild(s)}
+
+/* observador */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");if(e.target.id==="carta")typeLetter()}}),{threshold:.35});
+document.querySelectorAll(".r,#carta").forEach(e=>io.observe(e));
+
+/* gato */
+const frases=["miau 🐾","prrrrr…","te quiero, humana 💜","dame cariñitos","miau miau 😽","prrr prrr 🌻"];
+$("#cat").onclick=e=>{
+  $("#bubble").textContent=frases[Math.floor(Math.random()*frases.length)];
+  burst(e.clientX,e.clientY,["💜","🐾","💛"],7);
+};
+
+/* pregunta final */
+const no=$("#no");
+function huir(){
+  const b=$("#btns").getBoundingClientRect();
+  no.style.position="absolute";
+  no.style.left=Math.random()*(b.width-90)+"px";
+  no.style.top=Math.random()*(b.height-30)+"px";
+}
+no.addEventListener("mouseover",huir);
+no.addEventListener("touchstart",e=>{e.preventDefault();huir()},{passive:false});
+no.addEventListener("click",huir);
+$("#yes").onclick=e=>{
+  $("#resp").innerHTML=`Sabía que dirías que sí 🥹<br>Feliz aniversario, ${CFG.nombre} 💜🌻`;
+  const r=e.target.getBoundingClientRect();
+  for(let i=0;i<6;i++)setTimeout(()=>burst(innerWidth*Math.random(),innerHeight*(.3+Math.random()*.4),["🌻","💜","✨","🐾"],14),i*250);
+  burst(r.left+r.width/2,r.top,["🌻","💜"],20);
+};
+</script>
+</body>
+</html>
